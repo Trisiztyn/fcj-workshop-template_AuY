@@ -14,7 +14,7 @@ AWS Data Transfer Hub lets users manage and automate data transfers across AWS a
 
 ## 2. Architecture overview
 
-![AWS Data Transfer Hub: Automating Data Transfers on AWS](../../images/3-BlogsPosted/blog-1-architecture.png)
+![AWS Data Transfer Hub: Automating Data Transfers on AWS](../../../static/images/3-BlogsPosted/blog-1-architecture.png)
 
 *Figure 1. Original architecture diagram. Source: AWS Solutions Library – Guidance for Data Transfer Hub on AWS.*
 

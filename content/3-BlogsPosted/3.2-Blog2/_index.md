@@ -16,7 +16,7 @@ MCP has three parts: the host (the AI application), the client (the component th
 
 ## 2. Architecture overview
 
-![Amazon Bedrock AgentCore: Connecting AI Agents to Tools with MCP](../../images/3-BlogsPosted/blog-2-architecture.png)
+![Amazon Bedrock AgentCore: Connecting AI Agents to Tools with MCP](../../../static/images/3-BlogsPosted/blog-2-architecture.png)
 
 *Figure 1. Original architecture diagram. Source: AWS – Generative AI Application Builder on AWS, MCP Server Use Case.*
 

@@ -1,0 +1,7 @@
+{{- /* Markdown links point to source files. Hugo publishes static/ at the site root. */ -}}
+{{- $src := .Destination -}}
+{{- $asset := replaceRE `^(\.\./)+static/(images/.+)$` "$2" $src -}}
+{{- if ne $asset $src -}}
+  {{- $src = $asset | relURL -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .PlainText }}"{{ with .Title }} title="{{ . }}"{{ end }}>

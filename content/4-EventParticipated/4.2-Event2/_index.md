@@ -43,4 +43,4 @@ I can apply that distinction to **MARSTRIAGE-AI**. A job ID lets me follow an im
 
 ## Event photo
 
-![Students attending Cloud Mastery on November 14, 2026](../../images/4-EventParticipated/event-2.png)
+![Students attending Cloud Mastery on November 14, 2026](../../../static/images/4-EventParticipated/event-2.png)

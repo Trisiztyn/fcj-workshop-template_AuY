@@ -35,4 +35,4 @@ Workshop mang đến góc nhìn thực tế về phát triển phần mềm vớ
 
 ### Hình ảnh sự kiện
 
-![Ảnh tại sự kiện 3](../../../images/4-EventParticipated/event-3.png)
+![Ảnh tại sự kiện 3](../../../static/images/4-EventParticipated/event-3.png)

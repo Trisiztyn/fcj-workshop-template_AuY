@@ -32,4 +32,4 @@ Phần demo gọi điện bằng tiếng Việt và hỏi đáp kỹ thuật gi�
 
 ### Hình ảnh sự kiện
 
-![Ảnh tại sự kiện 1](../../../images/4-EventParticipated/event-1.png)
+![Ảnh tại sự kiện 1](../../../static/images/4-EventParticipated/event-1.png)

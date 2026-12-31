@@ -16,7 +16,7 @@ MCP gồm Host (ứng dụng AI), Client (thành phần kết nối) và Server 
 
 ## 2. Kiến trúc tổng thể
 
-![Amazon Bedrock AgentCore: Kết nối AI Agent với công cụ bằng MCP](../../../images/3-BlogsPosted/blog-2-architecture.png)
+![Amazon Bedrock AgentCore: Kết nối AI Agent với công cụ bằng MCP](../../../static/images/3-BlogsPosted/blog-2-architecture.png)
 
 *Hình 1. Sơ đồ kiến trúc gốc. Nguồn: AWS – Generative AI Application Builder on AWS, MCP Server Use Case.*
 

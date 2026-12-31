@@ -32,4 +32,4 @@ The live Vietnamese phone-call demonstration and the technical Q&A made the conc
 
 ### Event Photos
 
-![Photo from the event 1](../../images/4-EventParticipated/event-1.png)
+![Photo from the event 1](../../../static/images/4-EventParticipated/event-1.png)

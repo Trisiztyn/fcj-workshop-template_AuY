@@ -35,4 +35,4 @@ The session offered a realistic view of AI-assisted production development. For 
 
 ### Event Photos
 
-![Photo from the event 3](../../images/4-EventParticipated/event-3.png)
+![Photo from the event 3](../../../static/images/4-EventParticipated/event-3.png)

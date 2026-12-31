@@ -14,7 +14,7 @@ AWS Data Transfer Hub là giải pháp quản lý tập trung và tự động h
 
 ## 2. Kiến trúc tổng thể
 
-![AWS Data Transfer Hub: Tự động hóa truyền tải dữ liệu trên AWS](../../../images/3-BlogsPosted/blog-1-architecture.png)
+![AWS Data Transfer Hub: Tự động hóa truyền tải dữ liệu trên AWS](../../../static/images/3-BlogsPosted/blog-1-architecture.png)
 
 *Hình 1. Sơ đồ kiến trúc gốc. Nguồn: AWS Solutions Library – Guidance for Data Transfer Hub on AWS.*
 

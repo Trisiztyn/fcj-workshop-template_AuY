@@ -43,4 +43,4 @@ Em có thể áp dụng cách phân tích này vào **MARSTRIAGE-AI**. Dựa và
 
 ## Hình ảnh sự kiện
 
-![Sinh viên tham dự Cloud Mastery ngày 14/11/2026](../../../images/4-EventParticipated/event-2.png)
+![Sinh viên tham dự Cloud Mastery ngày 14/11/2026](../../../static/images/4-EventParticipated/event-2.png)

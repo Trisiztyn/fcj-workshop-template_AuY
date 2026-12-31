@@ -14,7 +14,7 @@ Know Your Customer (KYC) là quy trình xác minh danh tính và đánh giá r�
 
 ## 2. Kiến trúc tổng thể
 
-![Hiện đại hóa quy trình KYC bằng Agentic AI và Amazon Bedrock AgentCore](../../../images/3-BlogsPosted/blog-3-architecture.png)
+![Hiện đại hóa quy trình KYC bằng Agentic AI và Amazon Bedrock AgentCore](../../../static/images/3-BlogsPosted/blog-3-architecture.png)
 
 *Hình 1. Sơ đồ kiến trúc gốc. Nguồn: AWS Architecture Blog – Modernizing KYC with AWS serverless solutions and agentic AI for financial services.*
 

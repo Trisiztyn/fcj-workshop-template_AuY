@@ -14,7 +14,7 @@ Financial institutions use Know Your Customer (KYC) checks to verify a customerâ
 
 ## 2. Architecture overview
 
-![Modernizing KYC with Agentic AI and Amazon Bedrock AgentCore](../../images/3-BlogsPosted/blog-3-architecture.png)
+![Modernizing KYC with Agentic AI and Amazon Bedrock AgentCore](../../../static/images/3-BlogsPosted/blog-3-architecture.png)
 
 *Figure 1. Original architecture diagram. Source: AWS Architecture Blog â€“ Modernizing KYC with AWS serverless solutions and agentic AI for financial services.*
 
