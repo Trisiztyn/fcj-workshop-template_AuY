@@ -14,9 +14,14 @@ pre: " <b> 1.8. </b> "
 
 ### Tasks to be carried out this week:
 
-| Week | Task | Start Date | End Date | Reference Material |
+| Day | Task | Start Date | End Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 8 | **Chapter 7 Results and Discussion:** <br>&emsp; - Review project results and reconcile metrics, including mIoU, calibration, review-queue rate and per-class IoU; draft Chapter 7. | 03/12/2026 | 09/12/2026 | [MARSTRIAGE-AI project](https://github.com/LUONGDUCTHINH/marstriage-ai) |
+| Day 1 | Review the current project results and Chapter 7 structure. | 03/12/2026 | 03/12/2026 |  |
+| Day 2 | Review the definition and interpretation of mIoU. | 04/12/2026 | 04/12/2026 |  |
+| Day 3 | Cross-check per-class IoU figures against project evidence. <br> Review confidence calibration and its role in model evaluation. | 05/12/2026 | 05/12/2026 | [Video 1](https://youtu.be/hWb-MIXKe-s?si=jZiSyPoVK594YCpu) |
+| Day 4 | Examine the review-queue metric and its denominator. | 07/12/2026 | 07/12/2026 |  |
+| Day 5 | Draft the results and discussion section of Chapter 7. | 08/12/2026 | 08/12/2026 |  |
+| Day 6 | Review the draft and reconcile figures with project evidence. | 09/12/2026 | 09/12/2026 |  |
 
 ### Week 8 Achievements:
 

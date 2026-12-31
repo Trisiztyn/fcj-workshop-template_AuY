@@ -14,9 +14,14 @@ pre: " <b> 1.4. </b> "
 
 ### Tasks to be carried out this week:
 
-| Week | Task | Start Date | End Date | Reference Material |
+| Day | Task | Start Date | End Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 4 | **AWS Knowledge Review:** <br>&emsp; - Review official lessons, revisit unclear concepts and study examples. | 05/11/2026 | 11/11/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
+| Day 1 | Review the main cloud concepts covered during the first month. | 05/11/2026 | 05/11/2026 |  |
+| Day 2 | Revisit compute and storage service examples. | 06/11/2026 | 06/11/2026 |  |
+| Day 3 | Review database and networking service distinctions. <br> Study additional AWS documentation on unclear concepts. | 07/11/2026 | 07/11/2026 |  |
+| Day 4 | Review how service selection depends on application requirements. | 09/11/2026 | 09/11/2026 |  |
+| Day 5 | Consolidate notes from official AWS learning materials. | 10/11/2026 | 10/11/2026 | [AWS Documentation](https://000003.awsfcaj.com/1-introduce/1.3-internetgateway/) |
+| Day 6 | Summarize first-month learning outcomes and remaining questions. | 11/11/2026 | 11/11/2026 |  |
 
 ### Week 4 Achievements:
 

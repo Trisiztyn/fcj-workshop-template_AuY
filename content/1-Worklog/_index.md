@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-This worklog summarizes 12 internship weeks from 15 October to 31 December 2026, based on the three monthly reports: AWS fundamentals, AI4MARS data auditing, model evaluation and MARSTRIAGE-AI documentation. Dates represent reporting periods rather than individual task completion dates. Week 12 is planned.
+This worklog summarizes 11 internship weeks from 15 October to 31 December 2026, based on the three monthly reports: AWS fundamentals, AI4MARS data auditing, model evaluation and MARSTRIAGE-AI documentation. Daily tasks are a proposed allocation of activities documented in the weekly and monthly reports, not an independently verified attendance or completion log. Each week lists up to six working days, excluding Sundays. Handover activities for 28–31 December remain planned; 31 December is the internship end date and has no separate task row.
 
 ### Weekly worklogs
 
@@ -20,10 +20,9 @@ This worklog summarizes 12 internship weeks from 15 October to 31 December 2026,
 | 6 | 19/11/2026 – 25/11/2026 | [Dataset Audit](1.6-week6/) |
 | 7 | 26/11/2026 – 02/12/2026 | [Data Splitting and Label Handling](1.7-week7/) |
 | 8 | 03/12/2026 – 09/12/2026 | [Chapter 7 Results and Discussion](1.8-week8/) |
-| 9 | 10/12/2026 – 13/12/2026 | [Final Dataset Checks](1.9-week9/) |
-| 10 | 14/12/2026 – 20/12/2026 | [Model Evaluation and Result Interpretation](1.10-week10/) |
-| 11 | 21/12/2026 – 27/12/2026 | [Reproducibility Checks](1.11-week11/) |
-| 12 | 28/12/2026 – 31/12/2026 | [Documentation and Handover (Planned)](1.12-week12/) |
+| 9 | 10/12/2026 – 16/12/2026 | [Dataset Checks and Model Evaluation](1.9-week9/) |
+| 10 | 17/12/2026 – 23/12/2026 | [Model Evaluation and Reproducibility](1.10-week10/) |
+| 11 | 24/12/2026 – 31/12/2026 | [Reproducibility and Handover Preparation](1.11-week11/) |
 
 ### References
 

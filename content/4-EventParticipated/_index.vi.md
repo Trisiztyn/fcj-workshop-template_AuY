@@ -34,7 +34,7 @@ Trong quá trình thực tập, em đã tham gia **3 sự kiện** về AWS, AI 
 
 &emsp;**Bài học:** Em học được cách theo dõi từng lần agent gọi công cụ và đối chiếu câu trả lời cuối cùng với kết quả mà các công cụ trả về.
 
-### [Event 3](4.3-Event3/)
+### [Event 3](4.3-event3/)
 
 &emsp;**Tên sự kiện:** The Software Factory: What It Means for the Next Generation
 

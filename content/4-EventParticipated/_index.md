@@ -34,7 +34,7 @@ During my internship, I participated in **three events** covering AWS, AI and cl
 
 &emsp;**Lessons Learned:** I learned to trace an agent’s tool calls and check the final answer against the results those tools returned.
 
-### [Event 3](4.3-Event3/)
+### [Event 3](4.3-event3/)
 
 &emsp;**Event Name:** The Software Factory: What It Means for the Next Generation
 

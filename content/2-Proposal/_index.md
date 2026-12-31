@@ -1,112 +1,210 @@
 ---
 title: "Proposal"
-date: 2024-01-01
 weight: 2
 chapter: false
 pre: " <b> 2. </b> "
 ---
 
-In this section, you need to summarize the contents of the workshop that you **plan** to conduct.
+# MarsTriage AI
+## Uncertainty-Aware Mars Terrain Segmentation on AWS
 
-# IoT Weather Platform for Lab Research
-## A Unified AWS Serverless Solution for Real-Time Weather Monitoring
+![Mars terrain illustration](../../static/images/2-Proposal/mars-triage-terrain.jpg)
+
+*Image credit: NASA/JPL-Caltech — Martian Terrain as Viewed in AI4Mars.*
 
 ### 1. Executive Summary
-The IoT Weather Platform is designed for the ITea Lab team in Ho Chi Minh City to enhance weather data collection and analysis. It supports up to 5 weather stations, with potential scalability to 10-15, utilizing Raspberry Pi edge devices with ESP32 sensors to transmit data via MQTT. The platform leverages AWS Serverless services to deliver real-time monitoring, predictive analytics, and cost efficiency, with access restricted to 5 lab members via Amazon Cognito.
+
+If a reviewer can inspect only one in five Mars rover images, **which images should they open first?** MarsTriage AI uses SegFormer-B0 to label terrain and highlight areas where the model is uncertain. The dashboard lets the reviewer compare the original image with the prediction and save a correction without changing the original mask.
+
+In a development experiment, the rule flagged **145 of 690 images (21.01%)**. The flagged set contained **44.53% of all images with an error rate of at least 5%**. A random sample of the same size would include about 21% of those high-error images on average. The team still needs to measure how many errors reviewers actually correct in the same amount of time.
+
+**Project status.** The team has demonstrated CPU inference and human review locally. The proposed AWS trial in Sydney remains on hold. A fresh cloud run must pass the checks in Section 8 before the team can report an end-to-end deployment.
 
 ### 2. Problem Statement
-### What’s the Problem?
-Current weather stations require manual data collection, becoming unmanageable with multiple units. There is no centralized system for real-time data or analytics, and third-party platforms are costly and overly complex.
 
-### The Solution
-The platform uses AWS IoT Core to ingest MQTT data, AWS Lambda and API Gateway for processing, Amazon S3 for storage (including a data lake), and AWS Glue Crawlers and ETL jobs to extract, transform, and load data from the S3 data lake to another S3 bucket for analysis. AWS Amplify with Next.js provides the web interface, and Amazon Cognito ensures secure access. Similar to Thingsboard and CoreIoT, users can register new devices and manage connections, though this platform operates on a smaller scale and is designed for private use. Key features include real-time dashboards, trend analysis, and low operational costs.
+#### What's the Problem?
 
-### Benefits and Return on Investment
-The solution establishes a foundational resource for lab members to develop a larger IoT platform, serving as a study resource, and provides a data foundation for AI enthusiasts for model training or analysis. It reduces manual reporting for each station via a centralized platform, simplifying management and maintenance, and improves data reliability. Monthly costs are $0.66 USD per the AWS Pricing Calculator, with a 12-month total of $7.92 USD. All IoT equipment costs are covered by the existing weather station setup, eliminating additional development expenses. The break-even period of 6-12 months is achieved through significant time savings from reduced manual work.
+A segmentation mask assigns a class to every pixel. In a rover image, a patch of bedrock can look like a large rock. A cleanly drawn boundary gives the reviewer little indication of where the model was unsure, and even a confident prediction can be wrong. Reviewing every image takes time, but accepting every unflagged image leaves errors unnoticed.
+
+#### The Solution
+
+The model predicts four classes from NASA’s AI4MARS dataset: soil, bedrock, sand and big rock. It produces a terrain mask and a map of uncertainty for each image. The review queue ranks images by a single score, while the map shows the reviewer which areas to inspect.
+
+**Example: bedrock or big rock?** A reviewer notices a patch labeled as a big rock. They compare the overlay with the rover photo and see that the patch is part of a bedrock outcrop. They change its label and export a correction linked to the input image, original prediction and model version. They can also approve a correct mask or reject one that needs further work.
+
+An image below the threshold can still contain errors. The team will audit a random sample of those images. The prototype supports terrain research, not rover navigation.
+
+**Research question:** at the same review workload, how many more errors do reviewers correct when they use uncertainty scores instead of selecting images at random?
+
+#### Benefits and Return on Investment
+
+The team will compare two review queues on images set aside for evaluation. Both will contain the same number of images. One will prioritize uncertainty scores and the other will use random selection. Reviewers will record time spent, and the team will compare each mask with the reference labels before and after correction.
+
+| Question | What to measure |
+| --- | --- |
+| Does the queue surface more errors? | Percentage of all high-error images found when reviewers open the same number of images. |
+| Do reviewers fix more errors? | Net reduction in mislabeled pixels per reviewer-hour, counting any new mistakes. |
+| Which errors remain? | Error rates by terrain class in the unflagged sample, especially for big rocks. |
+| What does each result cost? | Total trial charges, including failed attempts, divided by jobs with all 13 files verified. |
+
+The experiment can show whether prioritization helps reviewers. A financial return would also require measured time savings, a labor rate and actual operating costs.
 
 ### 3. Solution Architecture
-The platform employs a serverless AWS architecture to manage data from 5 Raspberry Pi-based stations, scalable to 15. Data is ingested via AWS IoT Core, stored in an S3 data lake, and processed by AWS Glue Crawlers and ETL jobs to transform and load it into another S3 bucket for analysis. Lambda and API Gateway handle additional processing, while Amplify with Next.js hosts the dashboard, secured by Cognito. The architecture is detailed below:
 
-![IoT Weather Station Architecture](../../static/images/2-Proposal/edge_architecture.jpeg)
+The reviewer signs in, uploads one rover image and checks the terrain overlay in the same browser tab. The browser transfers files directly to and from Amazon S3. The Review API tracks the job and authorizes access without waiting for inference to finish.
 
-![IoT Weather Platform Architecture](../../static/images/2-Proposal/platform_architecture.jpeg)
+#### Proposed AWS architecture
 
-### AWS Services Used
-- **AWS IoT Core**: Ingests MQTT data from 5 stations, scalable to 15.
-- **AWS Lambda**: Processes data and triggers Glue jobs (two functions).
-- **Amazon API Gateway**: Facilitates web app communication.
-- **Amazon S3**: Stores raw data in a data lake and processed outputs (two buckets).
-- **AWS Glue**: Crawlers catalog data, and ETL jobs transform and load it.
-- **AWS Amplify**: Hosts the Next.js web interface.
-- **Amazon Cognito**: Secures access for lab users.
+![The Review API invokes a dispatcher that queues a job ID in SQS and starts one inference task on Fargate.](../../static/images/2-Proposal/mars-triage-aws-architecture.webp)
 
-### Component Design
-- **Edge Devices**: Raspberry Pi collects and filters sensor data, sending it to IoT Core.
-- **Data Ingestion**: AWS IoT Core receives MQTT messages from the edge devices.
-- **Data Storage**: Raw data is stored in an S3 data lake; processed data is stored in another S3 bucket.
-- **Data Processing**: AWS Glue Crawlers catalog the data, and ETL jobs transform it for analysis.
-- **Web Interface**: AWS Amplify hosts a Next.js app for real-time dashboards and analytics.
-- **User Management**: Amazon Cognito manages user access, allowing up to 5 active accounts.
+[Open the full-size architecture diagram](../images/2-Proposal/mars-triage-aws-architecture.webp)
+
+The design targets Asia Pacific (Sydney), ap-southeast-2. Follow arrows 1–9 for a single job. The dotted path runs independently: it checks whether a task has exceeded its time limit.
+
+#### End-to-End Workflow
+
+![The browser confirms the S3 upload. The Review API verifies the image version, then the dispatcher queues the job ID and starts Fargate. The worker reads the image from S3 and saves 13 output files.](../../static/images/2-Proposal/mars-triage-end-to-end-workflow.webp)
+
+[Open the full-size workflow diagram](../images/2-Proposal/mars-triage-end-to-end-workflow.webp)
+
+**What starts the worker?** The dispatcher makes two separate calls: it sends the job ID to Amazon SQS (6), then calls ECS `RunTask` (7). Uploading the image to S3 does not start the worker.
+
+1. **Sign in.** The reviewer selects a PNG or JPEG and signs in with Amazon Cognito using OAuth 2.0 with PKCE. The dashboard receives an access token for API requests.
+2. **Create a job.** The dashboard sends its JWT to Amazon API Gateway. After token validation, the Review API Lambda checks the caller, saves a job record in DynamoDB and returns a job ID and a presigned S3 upload URL.
+3. **Transfer files directly.** The browser uploads the image to S3 with a presigned `PUT` URL, then notifies the Review API that the upload is complete. The return arrow shows a later transfer: the browser uses presigned `GET` URLs only after the results are ready.
+4. **Verify the uploaded version.** The Review API calls S3 `HeadObject` to check the upload. It records the version ID and SHA-256 checksum. The worker must read that version even if another upload later uses the same key.
+5. **Check the job before dispatch.** The Review API invokes the dispatcher Lambda asynchronously. The dispatcher checks the job state, execution lock, daily quota and observer heartbeat in DynamoDB. If a check fails, it does not launch the task.
+6. **Queue the job ID.** The dispatcher sends the ID to Amazon SQS. The image stays in S3. SQS moves messages that repeatedly fail processing to the dead-letter queue (DLQ).
+7. **Start the worker.** The dispatcher calls Amazon ECS `RunTask` to start one AWS Fargate task. The task pulls the RC8 container image from the private Amazon ECR repository. The job ID waits in SQS while the container starts.
+8. **Poll the queue.** The worker polls SQS for a job ID. It uses a conditional write in DynamoDB to claim the job so a repeated message cannot overwrite a completed prediction.
+9. **Run inference.** The worker reads the verified image version from S3, runs SegFormer-B0 and saves 13 output files, including the mask, overlay and uncertainty map. It updates the job status in DynamoDB before acknowledging the SQS message.
+
+**Viewing the results.** The dashboard polls the Review API for status. Once the job finishes, the API checks ownership and issues download links. The browser downloads all 13 files from S3, verifies their checksums and displays the overlay. The reviewer can save a correction separately without changing the original prediction.
+
+**Timeout monitoring.** EventBridge invokes the observer Lambda once a minute. The observer records a heartbeat in DynamoDB. When it detects a task that has run for at least 630 seconds (10 minutes 30 seconds), it requests `StopTask`. This leaves 90 seconds in the 12-minute budget at the threshold. The check runs periodically, so the team must record when the task actually stops.
+
+#### AWS Services Used
+
+| Component | Responsibility |
+| --- | --- |
+| Amazon Cognito and Amazon API Gateway | Cognito handles sign-in with OAuth 2.0 and PKCE. API Gateway validates the JWT on each protected request. |
+| AWS Lambda | Run the Review API, the job dispatcher and the timeout observer as separate functions. |
+| Amazon DynamoDB | Track ownership, job status, the execution lock, daily quota and observer heartbeat. |
+| Amazon S3 | Store the versioned input and 13 outputs. Use presigned links for browser transfers. |
+| Amazon SQS | Carry job IDs, not image data. Move repeatedly failed messages to a dead-letter queue. |
+| Amazon ECS on AWS Fargate and Amazon ECR | Amazon ECR stores the private RC8 image. Amazon ECS runs the worker on Fargate inside an Amazon VPC. |
+| Amazon EventBridge and Amazon CloudWatch Logs | EventBridge invokes the observer once a minute. CloudWatch Logs collects logs from the Lambda functions and ECS tasks. |
+| AWS IAM | Assign separate roles to the functions and the worker. |
+
+#### Component Design and AWS Well-Architected Considerations
+
+- **Access:** Keep S3 private and check ownership before issuing links. Verify that a second account cannot retrieve the first user’s files.
+- **Recovery:** Use conditional writes in DynamoDB to prevent duplicate claims. If a worker stops after writing only some files, do not publish a partial result. Check the job record and logs before retrying.
+- **Operations:** Trace the job ID from the API to the task logs. Verify the observer heartbeat before launching a task and confirm that an overdue task actually stops after the request.
 
 ### 4. Technical Implementation
-**Implementation Phases**
-This project has two parts—setting up weather edge stations and building the weather platform—each following 4 phases:
-- Build Theory and Draw Architecture: Research Raspberry Pi setup with ESP32 sensors and design the AWS serverless architecture (1 month pre-internship)
-- Calculate Price and Check Practicality: Use AWS Pricing Calculator to estimate costs and adjust if needed (Month 1).
-- Fix Architecture for Cost or Solution Fit: Tweak the design (e.g., optimize Lambda with Next.js) to stay cost-effective and usable (Month 2).
-- Develop, Test, and Deploy: Code the Raspberry Pi setup, AWS services with CDK/SDK, and Next.js app, then test and release to production (Months 2-3).
 
-**Technical Requirements**
-- Weather Edge Station: Sensors (temperature, humidity, rainfall, wind speed), a microcontroller (ESP32), and a Raspberry Pi as the edge device. Raspberry Pi runs Raspbian, handles Docker for filtering, and sends 1 MB/day per station via MQTT over Wi-Fi.
-- Weather Platform: Practical knowledge of AWS Amplify (hosting Next.js), Lambda (minimal use due to Next.js), AWS Glue (ETL), S3 (two buckets), IoT Core (gateway and rules), and Cognito (5 users). Use AWS CDK/SDK to code interactions (e.g., IoT Core rules to S3). Next.js reduces Lambda workload for the fullstack web app.
+#### Implementation Phases
+
+1. **Prepare the data.** Split images by rover site and drive. Check for duplicate images across splits and ignore unlabeled pixels when scoring predictions.
+2. **Select the model.** Compare candidates on validation data. Report mean intersection over union (mIoU), which averages the overlap between predicted and reference regions across classes. Report the big-rock score separately.
+3. **Set the review rule.** Average the highest 10% of normalized, uncalibrated pixel entropy values in each model output, including padded areas. Flag a score of at least `0.5229944672944172`. Keep this rule separate from temperature-scaled confidence and freeze it before evaluation.
+4. **Verify locally.** Run the CPU model and compare the mask, overlay and uncertainty files with the saved reference. Save a correction and confirm that the original prediction remains unchanged.
+5. **Verify on AWS after approval.** Record the job ID, input version, queue message, ECS task ARN and output checksums for one image. Repeat the upload confirmation and check that no second task starts. In a separate timeout test, compare the observer log with the actual ECS stop time.
+
+#### What the reviewer receives
+
+The E1 worker produces **13 files for one input image**. A reviewer can start with the overlay and uncertainty preview. The remaining files let the team check the prediction and inspect the values behind the display.
+
+| Output group | Files | Purpose |
+| --- | ---: | --- |
+| Resized input, class mask, color mask and overlay | 4 | Compare the model’s labels with the image it processed. |
+| Raw entropy array and preview | 2 | Inspect the uncertainty values used for prioritization. |
+| Calibrated confidence and entropy, each as an array and a preview | 4 | Inspect confidence without changing the review rule. |
+| Terrain concern array and preview | 2 | Explore how class weights affect the display. This is not a safety assessment. |
+| Result metadata | 1 | Link the result to the model and processing settings. |
+
+A reviewer’s correction is separate from these 13 files. Keep the source label, prediction and correction distinct. Record the job ID, input version, model digest and decision so another reviewer can reconstruct the change.
+
+#### Technical Requirements
+
+**Worker configuration.** The private RC8 image packages SegFormer-B0 E1 for 256 × 256 inputs. The proposed ECS task runs Linux ARM64 on AWS Fargate with 2 vCPUs and 4 GiB of memory. Before a trial in Sydney (`ap-southeast-2`), review the Terraform plan, record the image digest and test access to ECR, SQS, S3, DynamoDB and CloudWatch Logs.
+
+**Release checks.** Run the unit tests and compare the container’s outputs with the local reference before approving the image. Record the Git commit and ECR digest together. Keep the previous image digest and task definition so the team can roll back if the results differ. A successful build alone does not authorize a cloud run.
+
+**Evidence boundary:** the supplied dashboard shows a saved Sydney result. The AWS captures show configuration, including a Lambda concurrency setting of zero. Neither demonstrates a fresh E1 run. The [deployment readiness notes](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#deployment-readiness) identify outstanding checks for encryption permissions, delayed writes and recovery.
 
 ### 5. Timeline & Milestones
-**Project Timeline**
-- Pre-Internship (Month 0): 1 month for planning and old station review.
-- Internship (Months 1-3): 3 months.
-    - Month 1: Study AWS and upgrade hardware.
-    - Month 2: Design and adjust architecture.
-    - Month 3: Implement, test, and launch.
-- Post-Launch: Up to 1 year for research.
+
+The original schedule assigns an evidence requirement to each milestone. These dates describe the plan, not verified completion.
+
+| Planned dates, 2026 | Milestone | Evidence |
+| --- | --- | --- |
+| 6–12 Nov | Data and design | Dataset split, scope and architecture |
+| 13–22 Nov | Model and review policy | Validation comparison and frozen threshold |
+| 23 Nov–2 Dec | AWS integration | After approval, match one job ID to its S3 version, ECS task ARN and 13 outputs. Otherwise, list the pending checks. |
+| 3–9 Dec | Dashboard and testing | Review export, retry tests and timing records |
+| 10–15 Dec | Demo and handover | Reproducible demo, cost review and cleanup record |
+
+The ML team owns the model and evaluation. The AWS deployer owns the runtime configuration and cloud evidence. The frontend team verifies the browser workflow. The project lead reviews the results before authorizing a cloud trial.
 
 ### 6. Budget Estimation
-You can find the budget estimation on the [AWS Pricing Calculator](https://calculator.aws/#/estimate?id=621f38b12a1ef026842ba2ddfe46ff936ed4ab01).  
-Or you can download the [Budget Estimation File](../attachments/budget_estimation.pdf).
 
-### Infrastructure Costs
-- AWS Services:
-    - AWS Lambda: $0.00/month (1,000 requests, 512 MB storage).
-    - S3 Standard: $0.15/month (6 GB, 2,100 requests, 1 GB scanned).
-    - Data Transfer: $0.02/month (1 GB inbound, 1 GB outbound).
-    - AWS Amplify: $0.35/month (256 MB, 500 ms requests).
-    - Amazon API Gateway: $0.01/month (2,000 requests).
-    - AWS Glue ETL Jobs: $0.02/month (2 DPUs).
-    - AWS Glue Crawlers: $0.07/month (1 crawler).
-    - MQTT (IoT Core): $0.08/month (5 devices, 45,000 messages).
+**Proposed trial.** At most one task runs at a time. The team budgets 12 minutes per task and 10 jobs per day (UTC+7). That allows 300 jobs in 30 days. If every task used all 12 minutes, the trial would consume 60 task-hours before retries.
 
-Total: $0.7/month, $8.40/12 months
+**Trial workload.** For the same 300 images, one task per image would take 5 task-hours at 60 seconds per task, 10 at 120 seconds or 25 at 300 seconds. Measure from launch to termination, including startup. These are usage estimates, not a bill.
 
-- Hardware: $265 one-time (Raspberry Pi 5 and sensors).
+**Larger workload.** The project’s [cost simulation](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#local-performance-and-cost) assumes **1,000 jobs a day for 30 days**, 30 days of retention and one Fargate task per job with 2 vCPUs and 4 GiB of memory. It models Sydney using illustrative rates. The table shows how much the estimate changes when a task takes longer to start, run and stop.
+
+| Task lifetime | Task-hours per month | Modeled monthly subtotal (USD) |
+| --- | --- | --- |
+| 60 seconds | 500 | $54.10 |
+| 120 seconds | 1,000 | $103.10 |
+| 300 seconds | 2,500 | $250.10 |
+
+At 120 seconds, 30,000 jobs consume 1,000 task-hours. The subtotal includes compute and selected storage, request, queue, API, database, function and log ingestion charges. It excludes network infrastructure, data transfer, registry storage, authentication, idle polling and long-term logs, among other costs. These are estimates, not a bill or a verified regional quote.
+
+Before a cloud trial, confirm regional rates in the [AWS Pricing Calculator](https://calculator.aws/), verify budget alert recipients and limit the number of test jobs. Use actual task lifetimes and billing data to calculate cost per successful job, including retries.
 
 ### 7. Risk Assessment
-#### Risk Matrix
-- Network Outages: Medium impact, medium probability.
-- Sensor Failures: High impact, low probability.
-- Cost Overruns: Medium impact, low probability.
 
-#### Mitigation Strategies
-- Network: Local storage on Raspberry Pi with Docker.
-- Sensors: Regular checks and spares.
-- Cost: AWS budget alerts and optimization.
+| Risk | How the team will detect and address it |
+| --- | --- |
+| Confident errors escape review | Audit a random sample of unflagged images and report errors by terrain class. |
+| Review queue takes too much time | Track the number of flagged images and the minutes spent per image. If the queue exceeds the review budget, compare alternative thresholds on validation data before the next evaluation. |
+| A correction overwrites the original | Export a correction, then compare the original prediction’s checksum with its saved value. Retain both versions and the review history. |
+| Duplicate or missing outputs | Replay an SQS message and interrupt a test worker. Confirm that each upload version has one complete result set and that the dashboard never displays partial results. |
+| Task runs past its time limit | Test with a slow worker. Compare the observer heartbeat, the StopTask request and the actual stop time. Check that a stale heartbeat blocks the next launch. |
+| Results exposed to the wrong user | Test access from a second account. Reject unauthorized requests before issuing links. |
+| Cloud results differ from the local baseline | Compare the same input, model digest and output files. Investigate differences before accepting the run. |
+| Costs continue after testing | Check running tasks, retained versions, logs and network resources against the resource inventory. Verify charges after cleanup. |
 
-#### Contingency Plans
-- Revert to manual methods if AWS fails.
-- Use CloudFormation for cost-related rollbacks.
+If runtime approval remains on hold, the team can demonstrate the local workflow and label saved cloud results separately. A local demonstration does not satisfy the cloud acceptance test.
 
 ### 8. Expected Outcomes
-#### Technical Improvements: 
-Real-time data and analytics replace manual processes.  
-Scalable to 10-15 stations.
+
+#### Technical Improvements
+
+**Model selection.** E1 scored 83.11% validation mIoU, just above E0 at 83.04%. On the primary test split (`test_min3`), E1 achieved 76.97%, compared with 83.35% for DeepLabV3+. E1’s big-rock IoU was 22.88%. The proposal retains E1 for the review experiment because it won the validation comparison, while reporting the stronger test baseline.
+
+**Review results.** The team counted an image as high-error if the model assigned the wrong class to at least 5% of its labeled pixels. The figures below describe which errors were present in the review queue, before any human corrections.
+
+| Measure | Development result |
+| --- | ---: |
+| Images selected | 145 of 690 (21.01%) |
+| Percentage of all high-error images captured by the queue | 44.53% |
+| Expected share captured by selecting 145 images at random | 21.01% |
+| Share of high-error images outside the selected set | 55.47% |
+| Percentage of all big-rock false positives captured by the queue (pixels) | 80.92% |
+
+At the same number of images, the rule surfaced **about 2.12 times as many high-error images** as random selection would on average. It still missed more than half of them. That is why the team will audit unflagged images and measure actual corrections separately.
+
+**Cloud acceptance.** Match the uploaded version to the job record and worker logs. Verify that the owner can retrieve all 13 files and see the overlay in the same tab, and that another account cannot download them. Test saving a correction separately from inference. Record failures, elapsed time, costs and remaining resources.
+
+**Handover.** Provide a sample input, the versioned prediction, a separate correction and the steps to reproduce the local demo. For an approved AWS run, attach the job trace, CloudWatch logs, elapsed time and cleanup record. If the trial stays on hold, list those items as pending.
+
 #### Long-term Value
-1-year data foundation for AI research.  
-Reusable for future projects.
+
+The original mask, correction and reference labels allow the team to measure whether a review policy improves the result at a fixed time budget. Future experiments can compare thresholds or replace the model without losing the review history. This prototype supports research on rover imagery, not autonomous navigation.
+
+**Sources:** [Project and evaluation results](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/README.md#research-results) · [Model card](https://github.com/LUONGDUCTHINH/marstriage-ai/blob/138f6c4eb5f924b21b18bf706b643e0023e37bc3/services/research_v1/inference/bundle/MODEL_CARD.md) · [NASA AI4MARS](https://data.nasa.gov/dataset/ai4mars-a-dataset-for-terrain-aware-autonomous-driving-on-mars).

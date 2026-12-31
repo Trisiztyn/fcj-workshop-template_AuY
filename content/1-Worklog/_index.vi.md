@@ -6,7 +6,7 @@ chapter: false
 pre: " <b> 1. </b> "
 ---
 
-Nhật ký tổng hợp 12 tuần thực tập từ 15/10 đến 31/12/2026 dựa trên ba báo cáo tháng: học AWS nền tảng, kiểm tra dữ liệu AI4MARS, đánh giá mô hình và tài liệu dự án MARSTRIAGE-AI. Mốc ngày là khoảng thời gian theo tuần, không phải ngày thực hiện riêng của từng công việc. Tuần 12 là kế hoạch dự kiến.
+Nhật ký tổng hợp 11 tuần thực tập từ 15/10 đến 31/12/2026 dựa trên ba báo cáo tháng: học AWS nền tảng, kiểm tra dữ liệu AI4MARS, đánh giá mô hình và tài liệu dự án MARSTRIAGE-AI. Bảng công việc theo ngày là cách phân bổ dự kiến dựa trên các nội dung ghi nhận trong báo cáo tuần và tháng, không phải nhật ký chấm công hoặc xác nhận hoàn thành từng ngày. Mỗi tuần ghi nhận tối đa sáu ngày làm việc, không tính Chủ nhật. Giai đoạn bàn giao (28–31/12) vẫn là kế hoạch dự kiến; ngày 31/12 là ngày kết thúc kỳ thực tập và không có dòng công việc riêng.
 
 ### Nhật ký theo tuần
 
@@ -20,10 +20,9 @@ Nhật ký tổng hợp 12 tuần thực tập từ 15/10 đến 31/12/2026 dự
 | 6 | 19/11/2026 – 25/11/2026 | [Kiểm tra chất lượng dữ liệu](1.6-week6/) |
 | 7 | 26/11/2026 – 02/12/2026 | [Phân chia dữ liệu và xử lý nhãn](1.7-week7/) |
 | 8 | 03/12/2026 – 09/12/2026 | [Chương 7 – Kết quả và thảo luận](1.8-week8/) |
-| 9 | 10/12/2026 – 13/12/2026 | [Rà soát dữ liệu lần cuối](1.9-week9/) |
-| 10 | 14/12/2026 – 20/12/2026 | [Đánh giá mô hình và diễn giải kết quả](1.10-week10/) |
-| 11 | 21/12/2026 – 27/12/2026 | [Kiểm tra khả năng tái lập](1.11-week11/) |
-| 12 | 28/12/2026 – 31/12/2026 | [Hoàn thiện tài liệu và bàn giao (Dự kiến)](1.12-week12/) |
+| 9 | 10/12/2026 – 16/12/2026 | [Rà soát dữ liệu và đánh giá mô hình](1.9-week9/) |
+| 10 | 17/12/2026 – 23/12/2026 | [Đánh giá mô hình và khả năng tái lập](1.10-week10/) |
+| 11 | 24/12/2026 – 31/12/2026 | [Kiểm tra khả năng tái lập và chuẩn bị bàn giao](1.11-week11/) |
 
 ### Tài liệu tham khảo
 
