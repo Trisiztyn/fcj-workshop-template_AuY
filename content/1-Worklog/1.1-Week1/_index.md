@@ -1,37 +1,23 @@
 ---
 title: "Week 1 Worklog"
-date: 2026-10-23
+date: 2026-10-15
 weight: 1
 chapter: false
 pre: " <b> 1.1. </b> "
 ---
 
-**Period:** 23/10/2026
-
-**Status:** Opening partial week (Friday only).
+**Period:** 15/10/2026 – 21/10/2026
 
 ### Week 1 Objectives:
 
-- Understand the basic purpose of cloud computing and the AWS learning pathway.
-- Identify service categories to explore during the internship.
+- Understand basic cloud concepts and terminology.
 
 ### Tasks to be carried out this week:
 
-| Day | Task | Start Date | Completion Date | Reference Material |
+| Week | Task | Start Date | End Date | Reference Material |
 | :---: | :--- | :---: | :---: | :--- |
-| 6 | **Cloud fundamentals:** <br>&emsp; - Begin studying cloud computing fundamentals and AWS service categories <br>&emsp; - outline learning goals for the coming weeks | 23/10/2026 | 23/10/2026 | [Video 1](https://youtu.be/7HKot-brXFE) <br> [Video 2](https://youtu.be/JIbIYCM48to) |
+| 1 | **Cloud Computing Fundamentals:** <br>&emsp; - Study AWS introductory lessons and clarify core cloud terms. | 15/10/2026 | 21/10/2026 | [AWS Documentation](https://docs.aws.amazon.com/) |
 
 ### Week 1 Achievements:
 
-- Built an initial understanding of cloud services and how they differ from traditional on-premises infrastructure.
-- Identified compute, storage, databases and networking as the main areas to study next.
-
-### Learning video
-
-**AWS Certified Cloud Practitioner Certification Course 2026 (freeCodeCamp.org)** — Introduction and cloud concepts.
-
-{{< youtube 7HKot-brXFE >}}
-
-**Top 50+ AWS Services Explained in 10 Minutes (Fireship)** — a short survey of service categories.
-
-{{< youtube JIbIYCM48to >}}
+- Gained a foundation for further AWS study.
