@@ -22,19 +22,17 @@ During my internship, I participated in **three events** covering AWS, AI and cl
 
 &emsp;**Lessons Learned:** Learned how latency, access control and AI agent governance affect real-world systems.
 
-### [Event 2](4.2-Event2/)
+### [Event 2](4.2-event2/)
 
-&emsp;**Event Name:** Cloud Ops: Enterprise in Action
+&emsp;**Event Name:** Cloud Mastery
 
-&emsp;**Date & Time:** 09:00, December 12, 2026
-
-&emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City
+&emsp;**Date:** November 14, 2026
 
 &emsp;**Role:** Attendee
 
-&emsp;**Content:** Practical approaches to secure releases, cloud networking and operational resilience.
+&emsp;**Content:** The workshop explored how companies run AI agents with Amazon Bedrock AgentCore and Strands Agents. Students joined a lively Q&A on cloud careers and technical challenges, followed by a closing quiz.
 
-&emsp;**Lessons Learned:** Plan for failure and make operational controls part of the release process.
+&emsp;**Lessons Learned:** I learned to trace an agent’s tool calls and check the final answer against the results those tools returned.
 
 ### [Event 3](4.3-Event3/)
 

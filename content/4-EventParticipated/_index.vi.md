@@ -22,19 +22,17 @@ Trong quá trình thực tập, em đã tham gia **3 sự kiện** về AWS, AI 
 
 &emsp;**Bài học:** Hiểu thêm vai trò của độ trễ, kiểm soát quyền và quản trị AI Agent trong hệ thống thực tế.
 
-### [Event 2](4.2-Event2/)
+### [Event 2](4.2-event2/)
 
-&emsp;**Tên sự kiện:** Cloud Ops: Enterprise in Action
+&emsp;**Tên sự kiện:** Cloud Mastery
 
-&emsp;**Thời gian:** 09:00, ngày 12/12/2026
-
-&emsp;**Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh
+&emsp;**Thời gian:** Ngày 14/11/2026
 
 &emsp;**Vai trò:** Người tham dự
 
-&emsp;**Nội dung:** Các phương pháp vận hành cloud an toàn, kết nối mạng và duy trì khả năng phục hồi.
+&emsp;**Nội dung:** Buổi chia sẻ giới thiệu cách doanh nghiệp vận hành tác nhân AI với Amazon Bedrock AgentCore và Strands Agents. Phần hỏi đáp về định hướng nghề nghiệp và kỹ thuật điện toán đám mây cùng trò chơi đố vui (quiz) cuối buổi thu hút đông đảo sinh viên tham gia.
 
-&emsp;**Bài học:** Chủ động chuẩn bị phương án xử lý sự cố và tích hợp kiểm soát vận hành vào quy trình phát hành.
+&emsp;**Bài học:** Em học được cách theo dõi từng lần agent gọi công cụ và đối chiếu câu trả lời cuối cùng với kết quả mà các công cụ trả về.
 
 ### [Event 3](4.3-Event3/)
 
