@@ -8,19 +8,19 @@ pre: " <b> 4. </b> "
 
 During my internship, I participated in **three events** covering AWS, AI and cloud operations.
 
-### [Event 1](4.1-Event1/)
+### [Event 1](4.1-event1/)
 
-&emsp;**Event Name:** First Cloud AI Journey Meetup
+&emsp;**Event Name:** Workshop & Company Visit at AWS
 
-&emsp;**Date & Time:** 09:00–12:00, October 24, 2026
+&emsp;**Date:** October 26, 2026
 
-&emsp;**Location:** 26th Floor, Bitexco Financial Tower, Ho Chi Minh City
+&emsp;**Location:** Amazon Web Services (AWS)
 
 &emsp;**Role:** Attendee
 
-&emsp;**Content:** Five talks on Vietnamese voice AI, cross-account resource sharing, cloud security, AgentCore and Kiro Crew.
+&emsp;**Content:** Nguyễn Gia Hưng spoke to Greenwich Vietnam students about AI, cloud computing, cybersecurity and internship opportunities at AWS.
 
-&emsp;**Lessons Learned:** Learned how latency, access control and AI agent governance affect real-world systems.
+&emsp;**Lessons Learned:** I learned to consider business needs and access permissions when choosing cloud services.
 
 ### [Event 2](4.2-event2/)
 

@@ -1,35 +1,35 @@
 ---
 title: "Event 1"
-date: 2026-10-24
+date: 2026-10-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# First Cloud AI Journey Meetup
+# Workshop & Company Visit at AWS
 
-### Purpose of the Event
+### Event Objective
 
-The meetup brought together cloud engineers, technology leaders and students to explore practical AWS and AI agent applications.
+On October 26, 2026, I joined fellow Greenwich Vietnam students at Amazon Web Services (AWS) to learn how companies use AI, cloud computing and cybersecurity in their daily work.
 
-### Speakers and Key Highlights
+### Speaker
 
-- **Kiệt Trần (Revve AI) – Voice AI contact center:** a Vietnamese voice-agent demonstration illustrated the importance of low response latency and natural conversation.
-- **Long Huỳnh (Styl Solution) – AWS Resource Access Manager:** resource sharing across AWS accounts and the relationship between IAM policies and service control policies.
-- **Thịnh Nguyễn (Styl Solution) – AWS security testing:** incorporating infrastructure-code reviews into development workflows and assessing applications before production.
-- **Xuân An (AWS Student Builder Group HCMUTE) – Amazon Bedrock AgentCore:** deploying agents and managing short- and long-term memory.
-- **Khoa Kiều (ACB) and Nghi Danh (AWS Community Builder) – Kiro Crew:** AI-assisted code review, context-window management, artifacts and safeguards for agent actions.
+**Nguyễn Gia Hưng** leads the AWS Solutions Architecture team in Vietnam and Cambodia.
+
+### Key Highlights
+
+- **Technology in practice.** The session explored how businesses use AI and cloud services to solve problems while protecting their systems and data.
+- **IT careers.** Nguyễn Gia Hưng discussed the technical skills and problem-solving mindset that IT teams look for.
+- **On-the-job training (OJT).** We learned how interns at AWS can contribute to projects and follow a team’s development process.
 
 ### Key Takeaways
 
-- Responsive voice AI needs more than a capable language model: latency and the full conversation pipeline matter.
-- Cloud resource sharing requires clear permission boundaries.
-- AI coding agents need controlled access, reliable context and safeguards against destructive actions or secret exposure.
+I learned to start with the problem a business needs to solve. That helps me decide which cloud services to use and what data each user needs to access.
 
 ### Event Experience
 
-The live Vietnamese phone-call demonstration and the technical Q&A made the concepts easier to understand. The Kiro Crew session was especially useful because it showed how AI support can fit into software engineering while keeping developers responsible for verification and security. The meetup also encouraged me to engage more actively with the cloud community.
+I was studying AWS Identity and Access Management (IAM) that week. The visit made me think about our group assignments at university. If we deployed a project on AWS, which resources would each teammate need to access, and why?
 
 ### Event Photos
 
-![Photo from the event 1](../../../static/images/4-EventParticipated/event-1.png)
+![Students at AWS](../../../static/images/4-EventParticipated/event-1.png)

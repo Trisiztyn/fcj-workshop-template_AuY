@@ -8,19 +8,19 @@ pre: " <b> 4. </b> "
 
 Trong quá trình thực tập, em đã tham gia **3 sự kiện** về AWS, AI và vận hành cloud.
 
-### [Event 1](4.1-Event1/)
+### [Event 1](4.1-event1/)
 
-&emsp;**Tên sự kiện:** First Cloud AI Journey Meetup
+&emsp;**Tên sự kiện:** Workshop & Company Visit tại AWS
 
-&emsp;**Thời gian:** 09:00–12:00, ngày 24/10/2026
+&emsp;**Thời gian:** Ngày 26/10/2026
 
-&emsp;**Địa điểm:** Tầng 26, Bitexco Financial Tower, TP. Hồ Chí Minh
+&emsp;**Địa điểm:** Amazon Web Services (AWS)
 
 &emsp;**Vai trò:** Người tham dự
 
-&emsp;**Nội dung:** Năm phiên chia sẻ về AI giọng nói tiếng Việt, chia sẻ tài nguyên giữa tài khoản, bảo mật cloud, AgentCore và Kiro Crew.
+&emsp;**Nội dung:** Anh Nguyễn Gia Hưng chia sẻ với sinh viên Greenwich Việt Nam về AI, điện toán đám mây, an ninh mạng và cơ hội thực tập OJT tại AWS.
 
-&emsp;**Bài học:** Hiểu thêm vai trò của độ trễ, kiểm soát quyền và quản trị AI Agent trong hệ thống thực tế.
+&emsp;**Bài học:** Em học cách cân nhắc nhu cầu của doanh nghiệp và quyền truy cập của người dùng khi lựa chọn dịch vụ đám mây.
 
 ### [Event 2](4.2-event2/)
 

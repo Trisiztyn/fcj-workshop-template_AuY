@@ -1,35 +1,35 @@
 ---
 title: "Event 1"
-date: 2026-10-24
+date: 2026-10-26
 weight: 1
 chapter: false
 pre: " <b> 4.1. </b> "
 ---
 
-# First Cloud AI Journey Meetup
+# Workshop & Company Visit tại AWS
 
 ### Mục đích sự kiện
 
-Buổi meetup kết nối các kỹ sư cloud, chuyên gia công nghệ và sinh viên để tìm hiểu ứng dụng thực tế của AWS và AI Agent.
+Ngày 26/10/2026, em cùng các bạn sinh viên Greenwich Việt Nam đến tham quan Amazon Web Services (AWS) để tìm hiểu cách doanh nghiệp ứng dụng AI, điện toán đám mây và an ninh mạng trong công việc hằng ngày.
 
-### Diễn giả và nội dung nổi bật
+### Diễn giả
 
-- **Kiệt Trần (Revve AI) – Voice AI contact center:** phần demo AI gọi điện bằng tiếng Việt minh họa tầm quan trọng của độ trễ thấp và khả năng hội thoại tự nhiên.
-- **Long Huỳnh (Styl Solution) – AWS Resource Access Manager:** chia sẻ tài nguyên giữa các tài khoản AWS và mối liên hệ giữa IAM policy với Service Control Policy.
-- **Thịnh Nguyễn (Styl Solution) – Kiểm thử bảo mật AWS:** kết hợp đánh giá mã hạ tầng vào quy trình phát triển và kiểm tra ứng dụng trước khi đưa lên production.
-- **Xuân An (AWS Student Builder Group HCMUTE) – Amazon Bedrock AgentCore:** triển khai Agent và quản lý bộ nhớ ngắn hạn, dài hạn.
-- **Khoa Kiều (ACB) và Nghi Danh (AWS Community Builder) – Kiro Crew:** hỗ trợ review code bằng AI, quản lý context window, tạo artifact và thiết lập giới hạn an toàn cho Agent.
+**Anh Nguyễn Gia Hưng** phụ trách đội ngũ kiến trúc sư giải pháp của AWS tại Việt Nam và Campuchia.
+
+### Nội dung nổi bật
+
+- **Ứng dụng công nghệ.** Anh Hưng chia sẻ cách doanh nghiệp ứng dụng AI trên nền tảng đám mây và bảo vệ dữ liệu trong quá trình triển khai.
+- **Định hướng nghề nghiệp.** Buổi trao đổi giúp em hiểu rõ hơn những kỹ năng chuyên môn và tư duy giải quyết vấn đề cần có khi làm việc trong ngành IT.
+- **Thực tập OJT tại AWS.** Sinh viên có cơ hội tham gia dự án thực tế và làm quen với quy trình làm việc của đội ngũ kỹ thuật.
 
 ### Bài học rút ra
 
-- AI giọng nói cần tối ưu cả độ trễ và quy trình hội thoại, không chỉ chất lượng mô hình.
-- Chia sẻ tài nguyên cloud cần đi kèm giới hạn quyền rõ ràng.
-- AI coding agent cần được kiểm soát quyền, quản lý ngữ cảnh và ngăn thao tác phá hủy tài nguyên hoặc làm lộ thông tin xác thực.
+Em học được cách bắt đầu từ nhu cầu của doanh nghiệp để lựa chọn dịch vụ đám mây phù hợp và xác định dữ liệu mà từng người dùng cần truy cập.
 
 ### Trải nghiệm tại sự kiện
 
-Phần demo gọi điện bằng tiếng Việt và hỏi đáp kỹ thuật giúp em hình dung rõ hơn cách các giải pháp hoạt động trong thực tế. Em đặc biệt quan tâm đến Kiro Crew vì phiên chia sẻ cho thấy AI có thể hỗ trợ phát triển phần mềm nhưng con người vẫn cần chịu trách nhiệm kiểm tra và bảo mật. Sự kiện cũng tạo động lực để em chủ động kết nối với cộng đồng cloud.
+Tuần diễn ra chuyến tham quan cũng là lúc em tìm hiểu về quản lý quyền truy cập trên AWS (IAM). Sau buổi chia sẻ, em thử liên hệ với các bài tập nhóm ở trường. Nếu triển khai một dự án trên AWS, mỗi thành viên trong nhóm cần truy cập những tài nguyên nào và vì sao?
 
 ### Hình ảnh sự kiện
 
-![Ảnh tại sự kiện 1](../../../static/images/4-EventParticipated/event-1.png)
+![Sinh viên tại AWS](../../../static/images/4-EventParticipated/event-1.png)
